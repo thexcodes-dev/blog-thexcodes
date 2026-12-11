@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { company } from "@/lib/company";
 import { products } from "@/lib/products";
 import Logo from "./Logo";
+import { CookieSettingsButton } from "./consent";
 
 export default function Footer({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
@@ -32,6 +33,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     },
     {
       title: t.legal,
+      cookieSettings: true,
       links: [
         { href: l("/privacy"), label: t.privacy },
         { href: l("/terms"), label: t.terms },
@@ -58,6 +60,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               {c.links.map((x) => (
                 <li key={x.href}><Link href={x.href} className="text-sm text-ink-300 hover:text-brand-400">{x.label}</Link></li>
               ))}
+              {c.cookieSettings && <li><CookieSettingsButton label={t.cookieSettings} /></li>}
             </ul>
           </div>
         ))}

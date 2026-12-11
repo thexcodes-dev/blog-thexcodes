@@ -7,6 +7,7 @@ import { isLocale, locales } from "@/i18n/config";
 import { company } from "@/lib/company";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Analytics, ConsentProvider, CookieBanner } from "@/components/consent";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
@@ -38,9 +39,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale === "en" ? "en" : "pt-BR"} className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <Header locale={locale} />
-        <main className="flex-1">{children}</main>
-        <Footer locale={locale} />
+        <ConsentProvider locale={locale}>
+          <Header locale={locale} />
+          <main className="flex-1">{children}</main>
+          <Footer locale={locale} />
+          <CookieBanner />
+          <Analytics />
+        </ConsentProvider>
       </body>
     </html>
   );
