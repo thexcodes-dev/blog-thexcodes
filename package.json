@@ -1,38 +1,32 @@
 {
-  "name": "blog-thexcodes",
-  "version": "0.1.0",
+  "name": "thexcodes",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "codegen": "graphql-codegen"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@apollo/client": "^3.6.9",
-    "@chakra-ui/core": "^0.8.0",
-    "@chakra-ui/react": "^2.2.6",
-    "@emotion/react": "^11.10.0",
-    "@emotion/styled": "^11.10.0",
-    "@splidejs/react-splide": "^0.7.11",
-    "framer-motion": "^7.1.0",
-    "graphql": "^16.6.0",
-    "next": "12.2.5",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.4.0",
-    "react-share": "^4.4.0"
+    "lucide-react": "^1.90.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^2.11.6",
-    "@graphql-codegen/typescript": "^2.7.3",
-    "@graphql-codegen/typescript-operations": "^2.5.3",
-    "@graphql-codegen/typescript-react-apollo": "^3.3.3",
-    "@types/node": "^18.7.3",
-    "@types/react": "^18.0.17",
-    "eslint": "8.21.0",
-    "eslint-config-next": "12.2.5",
-    "typescript": "^4.7.4"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   }
 }

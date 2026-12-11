@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+
+  /* Paleta da marca TheXCodes */
+  --color-ink-950: #0d0f14;
+  --color-ink-900: #13151c;
+  --color-ink-850: #181b23;
+  --color-ink-800: #1f2029;
+  --color-ink-700: #2a2c38;
+  --color-ink-600: #353646;
+  --color-ink-500: #4b4d63;
+  --color-ink-400: #797d9a;
+  --color-ink-300: #9699b0;
+  --color-ink-200: #b3b5c6;
+  --color-ink-100: #d1d2dc;
+  --color-ink-50: #eeeef2;
+
+  --color-brand-300: #5cf0d2;
+  --color-brand-400: #16e3ba;
+  --color-brand-500: #13c7a3;
+  --color-brand-600: #10aa8b;
+  --color-brand-700: #0e8e74;
+  --color-brand-800: #0b715d;
+  --color-brand-900: #085546;
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-ink-950 text-ink-100 antialiased; }
+  ::selection { @apply bg-brand-400/30 text-white; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-400; }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-brand-300 via-brand-400 to-brand-600 bg-clip-text text-transparent;
+}
